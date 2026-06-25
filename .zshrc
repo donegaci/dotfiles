@@ -1,9 +1,14 @@
-# If you come from bash you might have to change your $PATH.
-# export PATH=$HOME/bin:/usr/local/bin:$PATH
+# Enable Powerlevel10k instant prompt (must be near the top of .zshrc)
+typeset -g POWERLEVEL9K_INSTANT_PROMPT=quiet
+if [[ -r "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh" ]]; then
+  source "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh"
+fi
+
+# Resolve dotfiles directory from this symlinked file
+DOTFILES_DIR="${${(%):-%x}:A:h}"
 
 # Path to your oh-my-zsh installation.
-# Path to your oh-my-zsh installation.
-export ZSH="$HOME/dotfiles/.oh-my-zsh"
+export ZSH="$DOTFILES_DIR/.oh-my-zsh"
 
 # Set name of the theme to load --- if set to "random", it will
 # load a random theme each time oh-my-zsh is loaded, in which case,
@@ -100,7 +105,5 @@ source $ZSH/oh-my-zsh.sh
 # alias zshconfig="mate ~/.zshrc"
 # alias ohmyzsh="mate ~/.oh-my-zsh"
 
-typeset -g POWERLEVEL9K_INSTANT_PROMPT=quiet
-
 # To customize prompt, run `p10k configure` or edit ~/.p10k.zsh.
-[[ ! -f ~/dotfiles/.p10k.zsh ]] || source ~/dotfiles/.p10k.zsh
+[[ ! -f "$DOTFILES_DIR/.p10k.zsh" ]] || source "$DOTFILES_DIR/.p10k.zsh"

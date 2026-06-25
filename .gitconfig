@@ -3,8 +3,6 @@
 	name = Ciaran Donegan
 	email = 38507438+donegaci@users.noreply.github.com
 
-[includeIf "gitdir:~/code/tub/"]
-  path = .gitconfig-tub
 [alias]
 	lg = log --graph --pretty=format:'%Cred%h%Creset -%C(yellow)%d%Creset %s %Cgreen(%cr) %C(bold blue)<%an>%Creset' --abbrev-commit
 [branch]
